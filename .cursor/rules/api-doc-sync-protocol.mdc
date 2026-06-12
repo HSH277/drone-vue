@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+description: API 文档同步协议
+---
+
+# API 文档同步协议
+
+## 文档维护要求
+- 每新增或修改一个 REST API，必须同步更新 harness-collab/04-api-docs/ 中的文档
+- API 文档必须包含：路径、方法、请求参数、响应格式、权限要求
+- 文档格式参考 api-doc-template.md
+
+## API 设计规范
+- 路径使用小写字母和连字符：/api/drones/{id}
+- 遵循 RESTful 语义：GET 查询、POST 新增、PUT 修改、DELETE 删除
+- 统一响应格式：{"code": 200, "message": "success", "data": {...}}
+- 错误响应：{"code": 4xx/5xx, "message": "错误描述", "data": null}
+
+## 版本控制
+- API 路径中暂不加版本号（当前为 v1 默认版本）
+- 如需版本升级，在路径中添加 /api/v2/... 前缀
+- 旧版本 API 保留至少 3 个月再下线
+
+## 权限标注
+- 每个 API 必须标注所需权限（如 drone:view、drone:delete）
+- 无权限时返回 403 {"code":403, "message":"当前账号没有操作权限"}
+- 未登录时返回 401 {"code":401, "message":"请先登录"}

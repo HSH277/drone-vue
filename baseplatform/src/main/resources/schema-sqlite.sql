@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS drone (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    drone_code VARCHAR(64) NOT NULL UNIQUE,
+    drone_name VARCHAR(128) NOT NULL,
+    drone_type VARCHAR(64) NOT NULL,
+    max_payload REAL NOT NULL,
+    max_range REAL NOT NULL,
+    battery_capacity INTEGER NOT NULL,
+    status VARCHAR(32) NOT NULL,
+    generated_by_ai INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

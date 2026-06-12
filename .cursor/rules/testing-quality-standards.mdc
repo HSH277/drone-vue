@@ -1,0 +1,31 @@
+---
+alwaysApply: true
+description: 测试与质量标准
+---
+
+# 测试与质量标准
+
+## 单元测试
+- Service 层每个 public 方法必须有对应的单元测试
+- 测试类命名：{类名}Test.java
+- 测试方法命名：test{方法名}_{场景}
+- 每个测试方法只测一个场景
+- 使用 JUnit 4 + Mockito
+
+## 集成测试
+- Controller 层使用 MockMvc 测试 API 接口
+- 数据库层使用 SQLite 内存库测试
+- 测试配置文件：application-test.yml
+
+## 代码质量
+- 单个方法不超过 50 行
+- 单个类不超过 500 行
+- 圈复杂度不超过 10
+- 禁止 System.out.println，使用 SLF4J 日志
+- 禁止 catch 空块（至少打印日志）
+
+## 前端质量
+- 组件不超过 300 行，超过则拆分
+- 所有 API 调用统一走 request.js 拦截器
+- 错误处理统一由拦截器完成，页面不重复处理
+- 路由守卫确保未登录用户无法访问受保护页面

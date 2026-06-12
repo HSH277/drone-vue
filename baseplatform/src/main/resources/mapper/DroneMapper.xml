@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+ * 无人机模块 MyBatis映射文件
+ * 命名空间：绑定对应DroneMapper接口
+ * 作用：编写所有无人机相关数据库增删改查SQL语句
+ * 实现数据库下划线字段 与 Java实体类驼峰属性的映射绑定
+-->
+<mapper namespace="com.md.basePlatform.mapper.DroneMapper">
+
+    <!--
+     * 自定义结果映射
+     * id: 映射唯一标识
+     * type: 对应无人机实体类全路径
+     * 功能：自动匹配数据库表字段 和 实体类属性
+     * id标签：专门映射主键字段
+     * result标签：映射普通业务字段
+    -->
+    <resultMap id="droneResultMap" type="com.md.basePlatform.entity.Drone">
+        <!-- 主键id映射 -->
+        <id column="id" property="id" />
+        <!-- 无人机基础信息字段映射 -->
+        <result column="drone_code" property="droneCode" />
+        <result column="drone_name" property="droneName" />
+        <result column="drone_type" property="droneType" />
+        <!-- 无人机性能参数字段映射 -->
+        <result column="max_payload" property="maxPayload" />
+        <result column="max_range" property="maxRange" />
+        <result column="battery_capacity" property="batteryCapacity" />
+        <!-- 状态与标记字段映射 -->
+        <result column="status" property="status" />
+        <result column="generated_by_ai" property="generatedByAi" />
+        <!-- 时间字段映射 -->
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <!--
+     * 新增无人机数据
+     * parameterType：传入参数为Drone实体类
+     * useGeneratedKeys：开启数据库主键自增
+     * keyProperty：将自增主键id回填到实体类id属性中
+     * 只插入业务必填字段，创建、更新时间由数据库自动填充
+    -->
+    <insert id="insert" parameterType="com.md.basePlatform.entity.Drone" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone (
+            drone_code, drone_name, drone_type, max_payload,
+            max_range, battery_capacity, status, generated_by_ai
+        ) VALUES (
+            #{droneCode}, #{droneName}, #{droneType}, #{maxPayload},
+            #{maxRange}, #{batteryCapacity}, #{status}, #{generatedByAi}
+        )
+    </insert>
+
+    <!--
+     * 根据主键id 修改无人机信息
+     * 自动刷新更新时间为当前系统时间
+     * 以id作为唯一修改条件
+    -->
+    <update id="updateById" parameterType="com.md.basePlatform.entity.Drone">
+        UPDATE drone
+        SET drone_name = #{droneName},
+            drone_type = #{droneType},
+            max_payload = #{maxPayload},
+            max_range = #{maxRange},
+            battery_capacity = #{batteryCapacity},
+            status = #{status},
+            generated_by_ai = #{generatedByAi},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <!--
+     * 根据主键id 删除单条无人机记录
+     * 传入参数：无人机id
+    -->
+    <delete id="deleteById">
+        DELETE FROM drone WHERE id = #{id}
+    </delete>
+
+    <!--
+     * 根据id 查询单条无人机完整数据
+     * resultMap：引用上方自定义的字段映射规则
+    -->
+    <select id="selectById" resultMap="droneResultMap">
+        SELECT * FROM drone WHERE id = #{id}
+    </select>
+
+    <!--
+     * 根据无人机编号查询数据
+     * 用途：新增、编辑时 校验编号是否重复唯一
+    -->
+    <select id="selectByCode" resultMap="droneResultMap">
+        SELECT * FROM drone WHERE drone_code = #{droneCode}
+    </select>
+
+    <!--
+     * 无人机模糊条件查询列表
+     * 动态SQL：关键词不为空时，才执行模糊匹配查询
+     * 匹配范围：无人机编号、无人机名称、无人机类型
+     * 最终按id倒序排序，最新数据排在最前面
+    -->
+    <select id="selectByKeyword" resultMap="droneResultMap">
+        SELECT *
+        FROM drone
+        <where>
+            <if test="keyword != null and keyword != ''">
+                (
+                    drone_code LIKE #{keyword}
+                    OR drone_name LIKE #{keyword}
+                    OR drone_type LIKE #{keyword}
+                )
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs 排除配置 —— 忽略已知的误报和可接受的警告。
+-->
+<FindBugsFilter>
+    <!-- 排除 Spring 自动生成的类 -->
+    <Match>
+        <Class name="~.*\$\$EnhancerBySpringCGLIB\$\$.*"/>
+    </Match>
+    <Match>
+        <Class name="~.*\$\$FastClassBySpringCGLIB\$\$.*"/>
+    </Match>
+
+    <!-- 排除 MyBatis 自动生成的 Mapper 实现 -->
+    <Match>
+        <Class name="~.*MapperProxy.*"/>
+    </Match>
+
+    <!-- 排除 Shiro 相关的已知警告 -->
+    <Match>
+        <Class name="~com\.md\.basePlatform\.config\.JwtRealm"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+
+    <!-- 排除 DTO 的 getter/setter -->
+    <Match>
+        <Class name="~com\.md\.basePlatform\.(dto|entity)\..*"/>
+        <Method name="~(get|set).*"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

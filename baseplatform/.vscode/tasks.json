@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "mvn spring-boot:run",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "-s", "./maven-settings.xml",
+                "spring-boot:run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "JAVA_HOME": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "clean compile",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "-s", "./maven-settings.xml",
+                "clean", "compile"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "JAVA_HOME": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492"
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}

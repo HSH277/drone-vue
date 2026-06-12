@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "beforeEdit": [
+      {
+        "script": "harness-reminder.ps1",
+        "description": "编辑前提醒检查 Harness 规范"
+      }
+    ],
+    "afterSave": [
+      {
+        "script": "harness-reminder.ps1",
+        "description": "保存后提醒同步文档"
+      }
+    ]
+  }
+}

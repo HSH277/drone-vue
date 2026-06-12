@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editMode} ? '编辑无人机' : '新增无人机'"></title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container" style="max-width: 760px; margin-top: 30px;">
+    <h3 th:text="${editMode} ? '编辑无人机' : '新增无人机'"></h3>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <form method="post" th:action="@{/drones/ai-generate}" th:if="${!editMode}" class="well well-sm">
+        <p><strong>AI 属性生成</strong></p>
+        <div class="row">
+            <div class="col-sm-4"><input class="form-control" name="droneCode" placeholder="编号"></div>
+            <div class="col-sm-4"><input class="form-control" name="droneName" placeholder="名称"></div>
+            <div class="col-sm-4"><input class="form-control" name="droneType" placeholder="类型"></div>
+        </div>
+        <button class="btn btn-info" style="margin-top: 10px;" type="submit">AI 自动生成属性</button>
+    </form>
+
+    <form th:object="${droneForm}" method="post"
+          th:action="${editMode} ? @{'/drones/' + ${droneId} + '/edit'} : @{/drones/new}">
+        <input type="hidden" name="generatedByAi" th:value="${generatedByAi} ?: false">
+        <div class="form-group">
+            <label>编号</label>
+            <input class="form-control" th:field="*{droneCode}">
+            <p class="text-danger" th:errors="*{droneCode}"></p>
+        </div>
+        <div class="form-group">
+            <label>名称</label>
+            <input class="form-control" th:field="*{droneName}">
+            <p class="text-danger" th:errors="*{droneName}"></p>
+        </div>
+        <div class="form-group">
+            <label>类型</label>
+            <input class="form-control" th:field="*{droneType}">
+            <p class="text-danger" th:errors="*{droneType}"></p>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>最大载重(kg)</label>
+                    <input class="form-control" th:field="*{maxPayload}" type="number" step="0.1">
+                    <p class="text-danger" th:errors="*{maxPayload}"></p>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>最大航程(km)</label>
+                    <input class="form-control" th:field="*{maxRange}" type="number" step="0.1">
+                    <p class="text-danger" th:errors="*{maxRange}"></p>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>电池容量(mAh)</label>
+                    <input class="form-control" th:field="*{batteryCapacity}" type="number">
+                    <p class="text-danger" th:errors="*{batteryCapacity}"></p>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>状态</label>
+            <select class="form-control" th:field="*{status}">
+                <option value="IDLE">IDLE</option>
+                <option value="RUNNING">RUNNING</option>
+                <option value="MAINTAINING">MAINTAINING</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">保存</button>
+        <a class="btn btn-default" th:href="@{/drones}">返回列表</a>
+    </form>
+</div>
+</body>
+</html>

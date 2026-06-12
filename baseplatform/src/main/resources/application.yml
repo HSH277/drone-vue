@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: basePlatform
+  profiles:
+    active: sqlite
+  datasource:
+    druid:
+      initial-size: 1
+      max-active: 10
+      min-idle: 1
+      validation-query: SELECT 1
+      test-on-borrow: false
+      test-on-return: false
+      test-while-idle: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8080

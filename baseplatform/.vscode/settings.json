@@ -1,0 +1,15 @@
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-1.8",
+            "path": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492"
+        }
+    ],
+    "java.jdt.ls.java.home": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492",
+    "maven.terminal.customEnv": [
+        {
+            "environmentVariable": "JAVA_HOME",
+            "value": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492"
+        }
+    ]
+}

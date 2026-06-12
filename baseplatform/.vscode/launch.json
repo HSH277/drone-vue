@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug (Spring Boot)",
+            "request": "launch",
+            "mainClass": "com.md.basePlatform.BasePlatformApplication",
+            "projectName": "basePlatform",
+            "args": "--spring.profiles.active=sqlite",
+            "env": {
+                "JAVA_HOME": "C:\\Users\\h'sh\\.jdks\\corretto-1.8.0_492"
+            }
+        }
+    ]
+}

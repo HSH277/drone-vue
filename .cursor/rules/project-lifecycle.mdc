@@ -1,0 +1,53 @@
+---
+alwaysApply: true
+description: 项目生命周期管理
+---
+
+# 项目生命周期管理
+
+## 项目结构
+```
+d:\网络编程vue前端\
+├── baseplatform/          # Spring Boot 后端（端口 8080）
+│   ├── src/main/java/     # Java 源码
+│   ├── src/main/resources/ # 配置文件、模板、SQL
+│   └── pom.xml            # Maven 依赖
+├── frontend/              # Vue 3 前端（端口 5173）
+│   ├── src/api/           # API 调用封装
+│   ├── src/router/        # 路由配置
+│   ├── src/stores/        # Pinia 状态管理
+│   └── src/views/         # 页面组件
+├── harness-collab/        # 项目文档体系
+├── config/                # 代码质量配置
+└── .cursor/               # Cursor 规则和钩子
+```
+
+## 环境要求
+- JDK 8（Corretto 1.8.0_492）
+- Node.js 24.x + npm 11.x
+- MySQL 8.0（数据库名：drone_platform，密码：123456）
+- Maven 3（使用项目自带 mvnw）
+
+## 启动命令
+```powershell
+# 后端
+cd baseplatform
+.\mvnw.cmd -s .\maven-settings.xml spring-boot:run
+
+# 前端
+cd frontend
+npm run dev
+```
+
+## 数据库
+- MySQL：drone_platform（127.0.0.1:3306）
+- 用户：root / 123456
+- 自动建表：schema-mysql.sql
+- 表：drone（无人机信息）
+
+## 认证方式
+- JWT 无状态认证（API 接口）
+- Shiro Session 认证（Thymeleaf 页面，已保留兼容）
+- 用户配置：shiro-users.ini
+  - admin / admin123（全部权限）
+  - operator / operator123（无删除权限）
